@@ -58,3 +58,13 @@ jobs:
           enable-cache: false
       - run: shellcheck tools/build-cpython-jit.sh tools/build-rpython-jitdriver.sh
       - run: uv run --no-project python -m unittest discover -s tools/tests -v
+
+  merge-gate:
+    name: Museum validation merge gate
+    needs: [strict-rust, rust-tests, tool-contracts]
+    if: ${{ always() }}
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@e729629bbe50587a859aecc7da8d606878490e88 # main
+    with:
+      needs-json: ${{ toJSON(needs) }}
+      expected-results: |
+        [["strict-rust","success"],["rust-tests","success"],["tool-contracts","success"]]
