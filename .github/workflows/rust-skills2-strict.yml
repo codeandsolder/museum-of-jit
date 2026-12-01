@@ -25,7 +25,7 @@ jobs:
           - workloads/challenge-sha256-v1/implementations/rust-challenge-simd
           - workloads/hashwx-fixed-v1/implementations/cranelift-direct
           - workloads/hashwx-fixed-v1/implementations/rust-dynasm
-    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@7d0552029497cf094787c3593f804d5bce137c4b # main
+    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@e58b28de3428ad3bc53dcd7b973f04bcb52aab64 # main
     with:
       working-directory: ${{ matrix.workspace }}
       cargo-args: "--locked --workspace --all-targets --all-features"
@@ -35,7 +35,7 @@ jobs:
 
   rust-tests:
     name: Maintained Rust workspace tests
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@83ceff49d93d152cd95a1c9d6addb5cf03169477 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@6e57a5ea24dd0e7c49a1f20e943e318a79f699ba # main
     with:
       command: |
         cargo test --locked --workspace --all-features --manifest-path tools/benchmark/Cargo.toml
@@ -46,7 +46,7 @@ jobs:
 
   tool-contracts:
     name: Benchmark tool contracts
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -58,3 +58,13 @@ jobs:
           enable-cache: false
       - run: shellcheck tools/build-cpython-jit.sh tools/build-rpython-jitdriver.sh
       - run: uv run --no-project python -m unittest discover -s tools/tests -v
+
+  merge-gate:
+    name: Museum validation merge gate
+    needs: [strict-rust, rust-tests, tool-contracts]
+    if: ${{ always() }}
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@6e57a5ea24dd0e7c49a1f20e943e318a79f699ba # main
+    with:
+      needs-json: ${{ toJSON(needs) }}
+      expected-results: |
+        [["strict-rust","success"],["rust-tests","success"],["tool-contracts","success"]]
