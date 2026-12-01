@@ -35,7 +35,7 @@ jobs:
 
   rust-tests:
     name: Maintained Rust workspace tests
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@6e57a5ea24dd0e7c49a1f20e943e318a79f699ba # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@9a5b41e92d85ff62adafb87af52660dcf26abddf # main
     with:
       command: |
         cargo test --locked --workspace --all-features --manifest-path tools/benchmark/Cargo.toml
@@ -63,7 +63,7 @@ jobs:
     name: Museum validation merge gate
     needs: [strict-rust, rust-tests, tool-contracts]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@6e57a5ea24dd0e7c49a1f20e943e318a79f699ba # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@9a5b41e92d85ff62adafb87af52660dcf26abddf # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
