@@ -49,7 +49,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 [[package]]
 name = "challenge-solvers"
 version = "0.1.0"
-source = "git+https://github.com/codeandsolder/challenge-solvers?rev=f54d781044e287f9abecc1a5976d3810289c6b88#f54d781044e287f9abecc1a5976d3810289c6b88"
+source = "git+https://github.com/codeandsolder/challenge-solvers?rev=a2559e6b8740a0c6b573f996bb40e298f97e9aca#a2559e6b8740a0c6b573f996bb40e298f97e9aca"
 dependencies = [
  "blake3",
  "cfg-if",
