@@ -25,7 +25,7 @@ jobs:
           - workloads/challenge-sha256-v1/implementations/rust-challenge-simd
           - workloads/hashwx-fixed-v1/implementations/cranelift-direct
           - workloads/hashwx-fixed-v1/implementations/rust-dynasm
-    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@c270dd475557e61fa046b325866d1bba1f74c4c2 # main
+    uses: codeandsolder/rust-skills2/.github/workflows/strict-rust.yml@9011d9c9acbe3647ee6bd96186d1a7e1c0d03730 # main
     with:
       working-directory: ${{ matrix.workspace }}
       cargo-args: "--locked --workspace --all-targets --all-features"
@@ -35,7 +35,7 @@ jobs:
 
   rust-tests:
     name: Maintained Rust workspace tests
-    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@3056d029416dadb0310a61a1983a276614464401 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/rust-sccache.yml@26e5a50cc6f6858e81509c9612fff214c979f8f3 # main
     with:
       command: |
         cargo test --locked --workspace --all-features --manifest-path tools/benchmark/Cargo.toml
@@ -63,7 +63,7 @@ jobs:
     name: Museum validation merge gate
     needs: [strict-rust, rust-tests, tool-contracts]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@3056d029416dadb0310a61a1983a276614464401 # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@26e5a50cc6f6858e81509c9612fff214c979f8f3 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
