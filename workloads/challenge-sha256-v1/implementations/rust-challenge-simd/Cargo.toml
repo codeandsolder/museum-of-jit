@@ -5,4 +5,4 @@ edition = "2024"
 publish = false
 
 [dependencies]
-challenge-solvers = { git = "https://github.com/codeandsolder/challenge-solvers", rev = "aa16edf3b4287e17c53fd8776ec67cd679f3ec3d", default-features = false, features = ["std", "compare-64bit"] }
+challenge-solvers = { git = "https://github.com/codeandsolder/challenge-solvers", rev = "86405a07211f649e6de93f60f3c00481a6bbd369", default-features = false, features = ["std", "compare-64bit"] }
